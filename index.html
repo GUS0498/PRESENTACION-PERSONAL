@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Presentacion Personal - Gustavo Quispe Pacheco</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body{
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+color:white;
+line-height:1.6;
+}
+
+/* ========== SECCIÓN 1 - IMAGEN ESPIRIT ========== */
+.seccion-fondo-1 {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: url('imagenes/ESPIRIT.jpeg') no-repeat center center;
+    background-size: cover;
+    background-attachment: scroll;
+}
+
+/* ========== SECCIÓN 2 - IMAGEN FINALES ========== */
+.seccion-fondo-2 {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: url('imagenes/FINALES.jpeg') no-repeat center center;
+    background-size: contain;
+    background-color: #000;
+    background-attachment: scroll;
+}
+
+/* ========== SECCIÓN 3 - IMAGEN CARRERAS ========== */
+.seccion-fondo-3 {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: url('imagenes/carreras.jpeg') no-repeat center center;
+    background-size: cover;
+    background-attachment: scroll;
+}
+
+/* Capa de color semitransparente - COLORES MÁS VIVOS */
+.seccion-fondo-1::before,
+.seccion-fondo-2::before,
+.seccion-fondo-3::before {
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg, rgba(255,46,99,0.65), rgba(0,198,255,0.65), rgba(156,0,210,0.65));
+    z-index:0;
+}
+
+.seccion-fondo-1,
+.seccion-fondo-2,
+.seccion-fondo-3 {
+    position: relative;
+}
+
+/* Contenido que va SOBRE las imágenes */
+.contenido-seccion {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(10,10,40,.95);
+padding:18px;
+z-index:999;
+text-align:center;
+box-shadow:0 2px 15px rgba(0,0,0,.5);
+backdrop-filter:blur(10px);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:12px;
+font-weight:bold;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00ffff;
+}
+
+.header{
+padding-top:120px;
+text-align:center;
+padding-bottom:40px;
+}
+
+.perfil-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.foto-perfil{
+width:300px;
+height:300px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #00ffff;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+transition:.3s;
+}
+
+.foto-perfil:hover{
+transform:scale(1.05);
+border-color:#ff2e63;
+}
+
+.header h1{
+font-size:3rem;
+margin-bottom:10px;
+letter-spacing:2px;
+margin-top:15px;
+text-shadow:2px 2px 4px rgba(0,0,0,.5);
+}
+
+.header p{
+font-size:1.2rem;
+opacity:.9;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding-bottom:50px;
+}
+
+.section{
+background:rgba(0,0,0,.55);
+margin-bottom:35px;
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+transition:.3s;
+}
+
+.section:hover{
+transform:translateY(-5px);
+background:rgba(0,0,0,.65);
+}
+
+.section-title{
+font-size:2rem;
+margin-bottom:20px;
+border-left:6px solid #00ffff;
+padding-left:15px;
+}
+
+.bio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.bio-item{
+background:rgba(255,255,255,.15);
+padding:15px;
+border-radius:12px;
+}
+
+.skill-tags{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
+}
+
+.skill-tag{
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+padding:8px 15px;
+border-radius:20px;
+font-size:.9rem;
+}
+
+ul,ol{
+margin-left:25px;
+margin-top:10px;
+}
+
+li{
+margin-bottom:10px;
+}
+
+/* ========== VALORES CON IMÁGENES ========== */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.value-card {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    background: linear-gradient(135deg, rgba(0,198,255,0.3), rgba(255,46,99,0.3));
+    border-color: #00ffff;
+}
+
+.valor-imagen {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(0,255,255,0.5));
+    transition: 0.3s;
+}
+
+.value-card:hover .valor-imagen {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255,46,99,0.7));
+}
+
+.value-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00ffff;
+}
+
+.value-card p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.valor-descripcion {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 8px;
+}
+
+.games-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.game-card{
+background:rgba(0,0,0,.6);
+border-radius:20px;
+overflow:hidden;
+transition:.3s;
+border:1px solid rgba(255,255,255,.2);
+}
+
+.game-card:hover{
+transform:translateY(-8px);
+background:rgba(0,0,0,.8);
+box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+.game-img{
+width:100%;
+height:220px;
+object-fit:contain;
+background:linear-gradient(135deg,#1a1a2e,#16213e);
+padding:10px;
+}
+
+.game-info{
+padding:20px;
+}
+
+.game-info h3{
+font-size:1.5rem;
+margin-bottom:10px;
+color:#00ffff;
+}
+
+.game-info p{
+margin-bottom:10px;
+line-height:1.5;
+}
+
+.resena{
+font-style:italic;
+background:rgba(0,0,0,.5);
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+border-left:3px solid #ff2e63;
+}
+
+.songs-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.song-card{
+background:rgba(0,0,0,.6);
+border-radius:20px;
+overflow:hidden;
+transition:.3s;
+border:1px solid rgba(255,255,255,.2);
+position: relative;
+}
+
+.song-card:hover{
+transform:translateY(-5px);
+background:rgba(0,0,0,.8);
+}
+
+.song-info{
+padding:20px;
+}
+
+.song-info h3{
+font-size:1.4rem;
+margin-bottom:8px;
+color:#00ffff;
+}
+
+.song-artist{
+color:#ffaa66;
+margin-bottom:12px;
+font-weight:bold;
+}
+
+.song-link{
+display:inline-block;
+margin-top:10px;
+background:#ff2e63;
+padding:8px 15px;
+border-radius:20px;
+color:white;
+text-decoration:none;
+transition:.3s;
+font-size:0.85rem;
+}
+
+.song-link:hover{
+background:#ff004c;
+transform:scale(1.02);
+}
+
+/* ========== VENTANA DE LETRA PARA CADA CANCIÓN ========== */
+.btn-letra {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.btn-letra:hover {
+    background: linear-gradient(135deg, #ff2e63, #ff004c);
+    transform: scale(1.02);
+}
+
+.ventana-letra {
+    display: none;
+    background: rgba(0, 0, 0, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    border-left: 4px solid #00ffff;
+    position: relative;
+    backdrop-filter: blur(10px);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.ventana-letra.mostrar {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.ventana-letra h4 {
+    color: #00ffff;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.ventana-letra p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #ddd;
+    white-space: pre-line;
+}
+
+.btn-cerrar-letra {
+    background: #ff2e63;
+    border: none;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-cerrar-letra:hover {
+    background: #ff004c;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.letra-analisis{
+background:rgba(0,0,0,.5);
+padding:12px;
+border-radius:12px;
+margin-top:12px;
+font-size:.95rem;
+border-left:3px solid #00ffff;
+}
+
+.footer{
+background:rgba(0,0,0,.8);
+text-align:center;
+padding:25px;
+margin-top:0;
+}
+
+/* ========== REDES SOCIALES - COLORES PERSONALIZADOS ========== */
+/* Facebook - Verde Menta */
+.section#redes li:first-child a {
+    color: #00ffcc !important;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.section#redes li:first-child a:hover {
+    color: #00ffaa !important;
+    text-decoration: underline;
+}
+
+/* TikTok - Rosa Neón */
+.section#redes li:last-child a {
+    color: #ff004f !important;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.section#redes li:last-child a:hover {
+    color: #ff0066 !important;
+    text-decoration: underline;
+}
+
+@media(max-width:768px){
+
+.header h1{
+font-size:2rem;
+}
+
+.section-title{
+font-size:1.5rem;
+}
+
+nav{
+padding:12px;
+}
+
+nav a{
+display:inline-block;
+margin:6px;
+font-size:.85rem;
+}
+
+.foto-perfil{
+width:130px;
+height:130px;
+}
+
+.games-grid, .songs-grid{
+grid-template-columns:1fr;
+}
+
+.values-grid {
+    grid-template-columns: 1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#datos">Datos</a>
+<a href="#formacion">Formación</a>
+<a href="#especializaciones">Especializaciones</a>
+<a href="#habilidades">Habilidades</a>
+<a href="#experiencia">Experiencia</a>
+<a href="#objetivo">Objetivo</a>
+<a href="#valores">Valores</a>
+<a href="#canciones">Canciones</a>
+<a href="#juegos">Juegos</a>
+<a href="#redes">Redes</a>
+</nav>
+
+<!-- SECCIÓN 1: IMAGEN ESPIRIT (ARRIBA) -->
+<div class="seccion-fondo-1">
+    <div class="contenido-seccion">
+        <div class="header">
+            <div class="perfil-container">
+                <img src="imagenes/PERFIL.jpeg" alt="Foto de perfil" class="foto-perfil" onerror="this.src='https://via.placeholder.com/300x300?text=Gustavo'">
+            </div>
+            <h1>GUSTAVO QUISPE PACHECO</h1>
+            <p>Técnico en Electrónica, Telecomunicaciones y Electricidad Industrial</p>
+        </div>
+
+        <div class="container">
+            <section class="section" id="datos">
+                <h2 class="section-title">📋 Datos Personales</h2>
+                <div class="bio-grid">
+                    <div class="bio-item"><strong>👤 Nombre:</strong><br>Gustavo Quispe Pacheco</div>
+                    <div class="bio-item"><strong>🎂 Fecha de Nacimiento:</strong><br>4 de Mayo de 1998</div>
+                    <div class="bio-item"><strong>📍 Lugar:</strong><br>La Paz - Bolivia</div>
+                    <div class="bio-item"><strong>📧 Correo:</strong><br>cpf.quispe.12673252@mail.com</div>
+                    <div class="bio-item"><strong>🆔 C.I.:</strong><br>12673252</div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIÓN 2: IMAGEN FINALES (MEDIO) -->
+<div class="seccion-fondo-2">
+    <div class="contenido-seccion">
+        <div class="container">
+            <section class="section" id="formacion">
+                <h2 class="section-title">🎓 Formación Académica</h2>
+                <ul>
+                    <li>Técnico Superior en Electrónica y Telecomunicaciones - Instituto Tecnológico Puerto de Mijillones</li>
+                    <li>Técnico Superior en Electricidad Industrial - Instituto Tecnológico Escuela Industrial Pedro Domingo Murillo</li>
+                </ul>
+            </section>
+
+            <section class="section" id="especializaciones">
+                <h2 class="section-title">⚙️ Especializaciones</h2>
+                <ul>
+                    <li>Mantenimiento de radio bases y estaciones eléctricas</li>
+                    <li>Configuración de generadores estrella-delta</li>
+                    <li>Gestión IP, fibra óptica y redes FTTH</li>
+                </ul>
+            </section>
+
+            <section class="section" id="habilidades">
+                <h2 class="section-title">🛠️ Habilidades Técnicas</h2>
+                <h3>Automatización Industrial</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">TIA Portal</span>
+                    <span class="skill-tag">LogoSoft</span>
+                    <span class="skill-tag">Cadesimu</span>
+                </div>
+                <h3>Diseño Eléctrico</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">AutoCAD Electrical</span>
+                    <span class="skill-tag">SolidWorks</span>
+                </div>
+                <h3>Electrónica</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Proteus</span>
+                    <span class="skill-tag">Arduino</span>
+                    <span class="skill-tag">Fritzing</span>
+                </div>
+                <h3>Telecomunicaciones</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">SatLex</span>
+                    <span class="skill-tag">DishPointer</span>
+                    <span class="skill-tag">Radio Mobile</span>
+                    <span class="skill-tag">ArcGIS</span>
+                </div>
+            </section>
+
+            <section class="section" id="experiencia">
+                <h2 class="section-title">💼 Experiencia Actual</h2>
+                <p>Actualmente trabajo como <b>Liniero Eléctrico en ENDE</b>, realizando trabajos en baja, media y alta tensión, aplicando conocimientos técnicos en distribución energética.</p>
+            </section>
+
+            <section class="section" id="objetivo">
+                <h2 class="section-title">🎯 Objetivo Personal</h2>
+                <p>Contribuir con mis conocimientos al desarrollo de proyectos innovadores en telecomunicaciones y automatización para mejorar la conectividad y eficiencia energética en Bolivia.</p>
+            </section>
+
+            <!-- SECCIÓN DE VALORES CON IMÁGENES -->
+            <section class="section" id="valores">
+                <h2 class="section-title">⭐ Mis Valores</h2>
+                <div class="values-grid">
+                    
+                    <!-- VALOR 1: RESPETO Y RESPONSABILIDAD -->
+                    <div class="value-card">
+                        <img src="imagenes/RESPETO.jpeg" alt="Respeto" class="valor-imagen" onerror="this.src='https://via.placeholder.com/80x80?text=🤝'">
+                        <div class="value-number">1</div>
+                        <p>🤝 Respeto y Responsabilidad</p>
+                        <div class="valor-descripcion">Trato digno hacia los demás y cumplimiento de mis deberes</div>
+                    </div>
+                    
+                    <!-- VALOR 2: APRENDIZAJE Y EMPATÍA -->
+                    <div class="value-card">
+                        <img src="imagenes/APRENDER.jpeg" alt="Aprendizaje" class="valor-imagen" onerror="this.src='https://via.placeholder.com/80x80?text=📚'">
+                        <div class="value-number">2</div>
+                        <p>📚 Aprendizaje y Empatía</p>
+                        <div class="valor-descripcion">Mejora continua y comprensión de las emociones ajenas</div>
+                    </div>
+                    
+                    <!-- VALOR 3: TRABAJO EN EQUIPO -->
+                    <div class="value-card">
+                        <img src="imagenes/TRABAJO.jpeg" alt="Trabajo en Equipo" class="valor-imagen" onerror="this.src='https://via.placeholder.com/80x80?text=👥'">
+                        <div class="value-number">3</div>
+                        <p>👥 Trabajo en Equipo</p>
+                        <div class="valor-descripcion">Colaboración y sinergia para lograr objetivos comunes</div>
+                    </div>
+                    
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIÓN 3: IMAGEN CARRERAS (ABAJO) CON RESEÑAS COMPLETAS Y LETRAS -->
+<div class="seccion-fondo-3">
+    <div class="contenido-seccion">
+        <div class="container">
+            <section class="section" id="canciones">
+                <h2 class="section-title">🎵 Canciones Favoritas</h2>
+                <div class="songs-grid">
+                    
+                    <!-- CANCIÓN 1: Cae el Sol - Airbag -->
+                    <div class="song-card">
+                        <div class="song-info">
+                            <h3>🌅 Cae el Sol</h3>
+                            <p class="song-artist">Airbag - En vivo La Paz, Bolivia 🇧🇴</p>
+                            <a href="https://www.youtube.com/watch?v=e3Wf0dCMSLo" target="_blank" class="song-link">🎧 Escuchar en YouTube</a>
+                            <button class="btn-letra" onclick="toggleLetra('letra1')">📖 Ver Letra</button>
+                            <div id="letra1" class="ventana-letra">
+                                <h4>🎤 Letra - Cae el Sol</h4>
+                                <p>
+Cae el sol en tu balcón
+Y el ritual se terminó
+La verdad es que no ha sido fácil, ah-ah
+La verdad es que no ha sido fácil para los dos
+
+Sigo aquí esperando por ti
+Yo quiero ir a algún lugar en donde pueda despertar
+Yo quiero verte sonreír y que no tengas que mentir
+Nos ves que estoy, estoy aquí dejando toda mi verdad
+No queda nadie en la ciudad pero por vos me quedo acá
+
+Esperando por ti
+Y no sé que fue de más
+Yo no sé que estuvo mal
+Y la luz me cegó en tu camino, ah-ah
+Descubrí, entendí el infinito entre los dos
+
+Sigo aquí esperando por ti
+Yo quiero ir a algún lugar en donde pueda despertar
+Yo quiero verte sonreír y que no tengas que mentir
+No ves que estoy, estoy aquí dejando toda mi verdad
+No queda nadie en la ciudad pero por vos me quedo acá
+
+Sigo aquí y esperando por ti
+Uh, no sé cómo voy a hacer
+
+Yo quiero ir a algún lugar en donde pueda despertar
+Yo quiero verte sonreír (no sé cómo voy a hacer)
+Y que no tengas que mentir
+No ves que estoy, estoy aquí gritando toda mi verdad
+No queda nadie en la ciudad pero por vos me quedo acá
+
+Uh, yeah, yeah-yeah-yeah
+Sigo esperando por los dos
+
+Yo quiero ir a algún lugar en donde pueda despertar
+Yo quiero verte sonreír (no sé cómo voy a hacer)
+Y que no tengas que mentir
+No ves que estoy, estoy aquí gritando toda mi verdad
+No queda nadie en la ciudad pero por vos me quedo acá
+                                </p>
+                                <button class="btn-cerrar-letra" onclick="toggleLetra('letra1')">Cerrar</button>
+                            </div>
+                            <div class="letra-analisis">
+                                <strong>📖 ADORO ESTA CANCION:</strong><br>
+                                Esta versión en vivo desde La Paz es muy especial para mí ya que tuve la oportunidad de ir. 
+                                La energía del público, la conexión con mi ciudad y la letra que habla de resiliencia me inspiran. 
+                                Cae el sol me recuerda que sin importar las dificultades, siempre hay un nuevo comienzo.
+                                "LA EMOCION DE CANTAR ESA CANCION A TODO PULMON FUE LO MAXIMO"
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CANCIÓN 2: New Divide - Linkin Park -->
+                    <div class="song-card">
+                        <div class="song-info">
+                            <h3>⚡ New Divide</h3>
+                            <p class="song-artist">Linkin Park</p>
+                            <a href="https://www.youtube.com/watch?v=R6koP6WtaNo" target="_blank" class="song-link">🎧 Escuchar en YouTube</a>
+                            <button class="btn-letra" onclick="toggleLetra('letra2')">📖 Ver Letra</button>
+                            <div id="letra2" class="ventana-letra">
+                                <h4>🎤 Letra - New Divide</h4>
+                                <p>
+I remembered black skies
+The lightning all around me
+I remembered each flash
+As time began to blur
+Like a startling sign
+That fate had finally found me
+And your voice was all I heard
+That I get what I deserve
+
+So give me reason
+To prove me wrong
+To wash this memory clean
+Let the floods cross
+The distance in your eyes
+Give me reason
+To fill this hole
+Connect this space between
+Let it be enough to reach the truth that lies
+Across this new divide
+
+There was nothing in sight
+But memories left abandoned
+There was nowhere to hide
+The ashes fell like snow
+And the ground caved in
+Between where we were standing
+And your voice was all I heard
+That I get what I deserve
+
+So give me reason
+To prove me wrong
+To wash this memory clean
+Let the floods cross
+The distance in your eyes
+Across this new divide
+
+In every loss, in every lie
+In every truth that you'd deny
+And each regret, and each goodbye
+Was a mistake too great to hide
+And your voice was all I heard
+That I get what I deserve
+
+So give me reason
+To prove me wrong
+To wash this memory clean
+Let the floods cross
+The distance in your eyes
+Give me reason
+To fill this hole
+Connect this space between
+Let it be enough to reach the truth that lies
+Across this new divide
+Across this new divide
+Across this new divide
+                                </p>
+                                <button class="btn-cerrar-letra" onclick="toggleLetra('letra2')">Cerrar</button>
+                            </div>
+                            <div class="letra-analisis">
+                                <strong>📖 ADORO ESTA CANCION:</strong><br>
+                                Linkin Park marcó mi adolescencia. "New Divide" habla sobre romper barreras, 
+                                dejar atrás el pasado y encontrar un nuevo camino. La potencia de la voz de 
+                                Chester Bennington y los sintetizadores épicos me dan fuerza en momentos de cambio. 
+                                La frase "Across this new divide" me inspira a cruzar mis propios límites.
+                                "ME HUBIERA ENCANTADO VER A LINKIN PARK EN BOLIVIA"
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CANCIÓN 3: Somewhere Only We Know - Keane -->
+                    <div class="song-card">
+                        <div class="song-info">
+                            <h3>🐐 Somewhere Only We Know</h3>
+                            <p class="song-artist">Keane - Tribute a Cristiano Ronaldo</p>
+                            <a href="https://www.youtube.com/watch?v=vYZGRBU71wc" target="_blank" class="song-link">🎧 Escuchar en YouTube</a>
+                            <button class="btn-letra" onclick="toggleLetra('letra3')">📖 Ver Letra</button>
+                            <div id="letra3" class="ventana-letra">
+                                <h4>🎤 Letra - Somewhere Only We Know</h4>
+                                <p>
+I walked across an empty land
+I knew the pathway like the back of my hand
+I felt the earth beneath my feet
+Sat by the river and it made me complete
+
+Oh, simple thing, where have you gone?
+I'm getting old, and I need something to rely on
+So, tell me when you're gonna let me in
+I'm getting tired, and I need somewhere to begin
+
+I came across a fallen tree
+I felt the branches of it looking at me
+Is this the place we used to love?
+Is this the place that I've been dreaming of?
+
+Oh, simple thing, where have you gone?
+I'm getting old, and I need something to rely on
+So, tell me when you're gonna let me in
+I'm getting tired, and I need somewhere to begin
+
+And if you have a minute, why don't we go
+Talk about it somewhere only we know?
+This could be the end of everything
+So, why don't we go somewhere only we know?
+Somewhere only we know
+
+Oh, simple thing, where have you gone?
+I'm getting old, and I need something to rely on
+So, tell me when you're gonna let me in
+I'm getting tired, and I need somewhere to begin
+
+And if you have a minute, why don't we go
+Talk about it somewhere only we know?
+This could be the end of everything
+So, why don't we go?
+So, why don't we go?
+
+Ooh, oh-oh
+Ah, oh
+This could be the end of everything
+So, why don't we go somewhere only we know?
+Somewhere only we know
+Somewhere only we know
+                                </p>
+                                <button class="btn-cerrar-letra" onclick="toggleLetra('letra3')">Cerrar</button>
+                            </div>
+                            <div class="letra-analisis">
+                                <strong>📖 ADORO ESTA CANCION:</strong><br>
+                                Soy fan de Cristiano Ronaldo, su disciplina, esfuerzo y grandeza me inspiran 
+                                a diario. Este tributo une la emotividad de "Somewhere Only We Know" de Keane 
+                                con los mejores momentos de su carrera. Conquistó la Liga, la Premier, la Serie A.
+                                Como su chilena en Turín y sus 3 Champions consecutivas.
+                                Me motiva a esforzarme cada día para ser mejor.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section" id="juegos">
+                <h2 class="section-title">🎮 Mis Videojuegos Favoritos</h2>
+                <div class="games-grid">
+                    <div class="game-card">
+                        <img src="imagenes/carreras.jpeg" alt="Need for Speed" class="game-img" onerror="this.src='https://via.placeholder.com/300x200?text=Need+for+Speed'">
+                        <div class="game-info">
+                            <h3>🏎️ Need for Speed</h3>
+                            <p><strong>Género:</strong> Carreras / Mundo abierto</p>
+                            <p><strong>Plataforma:</strong> PC, PlayStation, Xbox</p>
+                            <div class="resena">
+                                <strong>⭐ ME ENCANTA ESTE JUEGO:</strong> Need for Speed Most Wanted, las carreras callejeras, la personalización de vehículos y la adrenalina de escapar de la policía me atrapan.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-card">
+                        <img src="imagenes/gear of wars.jpg" alt="Gears of War" class="game-img" onerror="this.src='https://via.placeholder.com/300x200?text=Gears+of+War'">
+                        <div class="game-info">
+                            <h3>🔫 Gears of War</h3>
+                            <p><strong>Género:</strong> Shooter / Acción</p>
+                            <p><strong>Plataforma:</strong> Xbox, PC</p>
+                            <div class="resena">
+                                <strong>⭐ ME ENCANTA ESTE JUEGO:</strong> La historia de Marcus Fenix luchando contra la horda Locust es épica. El sistema de cobertura y las armas con motosierra son increíbles.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-card">
+                        <img src="imagenes/HALO.jpeg" alt="Halo" class="game-img" onerror="this.src='https://via.placeholder.com/300x200?text=Halo'">
+                        <div class="game-info">
+                            <h3>🛸 Halo</h3>
+                            <p><strong>Género:</strong> Sci-Fi / Shooter</p>
+                            <p><strong>Plataforma:</strong> Xbox, PC</p>
+                            <div class="resena">
+                                <strong>⭐ ME ENCANTA ESTE JUEGO:</strong> Halo es mi saga favorita. "Finish the fight" es una frase que llevo en el corazón. Vi las 2 temporadas de HALO en 2 días.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="redes">
+                <h2 class="section-title">🌐 Redes Sociales</h2>
+                <ul>
+                    <li>Facebook: <a href="https://www.facebook.com/gus.quispe.3386" target="_blank">facebook.com/gus.quispe.3386</a></li>
+                    <li>TikTok: <a href="https://www.tiktok.com/@gus_gus_04" target="_blank">@gus_gus_04</a></li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>📧 cpf.quispe.12673252@mail.com</p>
+    <p>📍 La Paz - Bolivia</p>
+    <p>© 2026 Gustavo Quispe Pacheco</p>
+</div>
+
+<script>
+function toggleLetra(id) {
+    var ventana = document.getElementById(id);
+    if (ventana.classList.contains('mostrar')) {
+        ventana.classList.remove('mostrar');
+    } else {
+        ventana.classList.add('mostrar');
+    }
+}
+</script>
+
+</body>
+</html>
